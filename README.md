@@ -192,4 +192,4 @@ will check the timing again after layout.
 These are estimates after synthesis, not final layout results. The pipelined design
 will be added next for comparison.
 
-Full data: [shared_synthesis.json](results/shared_synthesis.json)
+Full data: [metrics.json](results/metrics.json)
