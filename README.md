@@ -112,6 +112,8 @@ The new coefficients are first written into a waiting set (`h_new`), so the runn
 ## Simulation result
 
 I simulated both designs together in Icarus Verilog on EDA Playground.
+<img width="1913" height="651" alt="image" src="https://github.com/user-attachments/assets/b13996e5-37ed-4f67-b514-1152f334ee84" />
+
 
 ![Simulation waveform](images/waveform.png)
 
