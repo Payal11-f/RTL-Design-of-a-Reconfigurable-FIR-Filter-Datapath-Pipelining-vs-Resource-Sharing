@@ -1,13 +1,12 @@
-# INTRODUCTION OF FIR FILTER
+
 
 # Reconfigurable FIR Filter in Verilog: Pipelining vs Resource Sharing
 
-In this project I built the same FIR filter in two different ways and compared them:
+Objective: To design and compare pipelined and resource-shared reconfigurable FIR filters in Verilog, and study the trade-off between speed and area.
 
-- **Pipelined:** many multipliers work at the same time. It is fast but needs more hardware.
-- **Resource-shared:** one multiplier is used again and again. It is small but slower.
+FIR filters are widely used in communication and multimedia chips for tasks such as noise reduction and channel equalization. In this project, I designed the same filter in two ways. The pipelined design uses many multipliers in parallel for high throughput, while the resource-shared design reuses one multiplier to save area. In both designs, the number of taps and the coefficients can be changed while the filter is running.
 
-Both designs give exactly the same output. The coefficients and the number of taps can be changed while the filter is running.
+I simulated both designs in Icarus Verilog on EDA Playground and checked that their outputs match. I synthesized them with Yosys and OpenLane (SKY130) and compare their area, maximum clock frequency and power.
 
 ## Contents
 
