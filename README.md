@@ -163,3 +163,33 @@ Both designs use the same parameters:
 | `DATA_W` | 16 | 8 to 16 | Sample width in bits |
 | `COEF_W` | 16 | 8 to 16 | Coefficient width in bits |
 
+## Synthesis result: resource-shared design
+
+I synthesized the 16-tap resource-shared design with Yosys for the SKY130 process,
+using LibreLane (the successor to OpenLane 2) with a 20 ns clock (50 MHz).
+
+| | Resource-shared (16 taps) |
+|---|---|
+| Multipliers | 1 |
+| Standard cells | 4,180 |
+| Cell area | 56,448 µm² |
+| Estimated power | 2.25 mW |
+| Latches / unmapped cells | 0 / 0 |
+
+### Timing before layout
+
+| Corner | Worst setup slack | Result |
+|---|---|---|
+| Fast (-40 °C, 1.95 V) | 4.96 ns | Met |
+| Typical (25 °C, 1.80 V) | 0.89 ns | Met |
+| Slow (100 °C, 1.60 V) | -7.97 ns | Not met yet |
+
+Slack is the spare time left in a clock cycle. A negative value means that a signal
+arrives too late. In the slow corner, 885 of the 890 late paths start at the inputs
+and only 5 are between registers. Buffers have not been added at this stage, so I
+will check the timing again after layout.
+
+These are estimates after synthesis, not final layout results. The pipelined design
+will be added next for comparison.
+
+Full data: [shared_synthesis.json](results/shared_synthesis.json)
