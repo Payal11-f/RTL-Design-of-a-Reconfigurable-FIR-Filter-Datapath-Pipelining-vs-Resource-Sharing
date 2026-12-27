@@ -139,11 +139,20 @@ rtl/
   fir_pipelined.v              Design 1
   fir_shared.v                 Design 2
 tb/
-  tb_fir_smoke.v               Testbench for both designs
+  tb_fir_smoke.v  Testbench for both designs
+  tb_fir_full.v    Full self-checking testbench
 docs/
   FIR_Filter_Specification.pdf Detailed specification
 images/                        Diagrams and waveform
 ```
+## Testbenches
+
+| File | Purpose |
+|---|---|
+| **`tb/tb_fir_full.v`** (main) | Full self-checking test of both designs: 7 tests, 1,889 samples |
+| `tb/tb_fir_smoke.v` | Quick check with 9 outputs, useful after a small code change |
+
+**Start with `tb_fir_full.v`.** It calculates the correct answer for every sample and compares it with both designs.
 
 Both designs use the same parameters:
 
